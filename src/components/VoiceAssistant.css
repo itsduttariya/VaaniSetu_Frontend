@@ -1,0 +1,82 @@
+.voice-assistant-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Mic Circle */
+.mic-circle {
+  width: 100px;
+  height: 100px;
+  background: #1A56DB;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(26, 86, 219, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.mic-circle:active {
+  transform: scale(0.95);
+}
+
+.mic-icon {
+  font-size: 40px;
+  color: white;
+}
+
+/* Animation */
+.pulsing {
+  animation: pulse-red 1.5s infinite;
+  background: #ef4444; 
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.voice-status {
+  margin-top: 15px;
+  font-weight: 600;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Transcript Bubble */
+.transcript-bubble {
+  margin-top: 20px;
+  background: #ffffff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  text-align: center;
+  max-width: 90%;
+  animation: popIn 0.3s ease-out;
+}
+
+.transcript-bubble small {
+  display: block;
+  color: #94a3b8;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.transcript-bubble p {
+  font-size: 16px;
+  font-weight: 700;
+  color: #334155;
+  margin: 0;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

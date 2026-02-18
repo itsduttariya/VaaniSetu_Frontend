@@ -1,0 +1,146 @@
+.fp-page {
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #f0f7ff, #ffffff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Noto Sans', sans-serif;
+  color: #000000; /* FORCE BLACK TEXT */
+}
+
+.fp-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.fp-header h1 {
+  font-size: 26px;
+  color: #1A56DB;
+  font-weight: 800;
+}
+
+.fp-header p {
+  color: #374151; /* darker subtitle */
+}
+
+.fp-form {
+  width: 70%;
+  max-width: 70%;
+}
+
+.fp-section {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.fp-section h3 {
+  margin-bottom: 14px;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 10px;
+  color: #000000;
+}
+
+.fp-field {
+  margin-bottom: 14px;
+}
+
+.fp-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #000000; /* FIX */
+}
+
+.fp-row {
+  display: flex;
+  gap: 12px;
+}
+
+.fp-row > div {
+  flex: 1;
+}
+
+/* VERIFIED BOX WITH SPEAKER */
+.fp-verified-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0fdf4;
+  border: 2px solid #22c55e;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.fp-verified-box input,
+.fp-verified-box textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+  color: #000000;      /* FIX */
+  opacity: 1;          /* FIX */
+}
+
+.fp-verified-box textarea {
+  resize: none;
+}
+
+.fp-verified-box button {
+  background: #ffffff;
+  border: 1px solid #bbf7d0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #000000;
+}
+
+/* NORMAL INPUTS */
+.fp-field input,
+.fp-field select,
+.fp-field textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  font-size: 16px;
+  background: #ffffff;
+  color: #000000; /* FIX */
+}
+
+/* PLACEHOLDER TEXT */
+.fp-field input::placeholder,
+.fp-field textarea::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+/* SELECT DROPDOWN OPTIONS */
+.fp-field select option {
+  color: #000000;
+  background: #ffffff;
+}
+
+/* SUBMIT BUTTON */
+.fp-submit {
+  width: 100%;
+  padding: 18px;
+  background: #1A56DB;
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fp-submit:active {
+  transform: scale(0.98);
+}
