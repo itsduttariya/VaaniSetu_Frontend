@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import VoiceAssistant from "../components/VoiceAssistant";
-import { apiService } from "../services/api";
-import { translations } from "../translations"; 
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import VoiceAssistant from "../components/VoiceAssistant";
+import { translations } from "../translations";
 import "./SchemeSearch.css";
 
 export default function SchemeSearch() {
@@ -10,119 +10,135 @@ export default function SchemeSearch() {
   const selectedLang = localStorage.getItem("selectedLanguage") || "en-IN";
   const t = translations[selectedLang]?.search || translations["en-IN"].search;
 
-  const [isSearching, setIsSearching] = useState(false);
-  const [matchedScheme, setMatchedScheme] = useState(null);
-  const [searchStatus, setSearchStatus] = useState(t.status);
+  // We now use an array of messages to track the conversation
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      text: t.status || "How can I help you find a government scheme today?",
+      sender: "bot",
+    },
+  ]);
   const [inputText, setInputText] = useState("");
+  const [isProcessing, setIsProcessing] = useState(false);
 
-  const sampleSchemes = [
-    { id: 1, title: "PM Kisan Tractor Yojana", benefit: "50% Subsidy on New Tractors", category: "Agriculture", tags: ["tractor", "loan", "machine", "farm"] },
-    { id: 2, title: "Rashtriya Krishi Vikas Yojana", benefit: "Free High-Quality Seeds & Fertilizers", category: "Farming", tags: ["seed", "fertilizer", "free", "crop"] },
-    { id: 3, title: "Pashu Kisan Credit Card", benefit: "Low-interest loans for Livestock", category: "Animal Husbandry", tags: ["cow", "buffalo", "animal", "loan", "milk"] }
-  ];
+  // Ref to auto-scroll the chat to the bottom
+  const messagesEndRef = useRef(null);
 
-  const processQuery = async (text) => {
-    console.log("--- 🔍 SEARCH START ---");
-    if (!text || !text.trim()) return;
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
-    setIsSearching(true);
-    setSearchStatus(text); // Show what user said
-    setMatchedScheme(null);
+  // Unified function to handle both Voice and Text input
+  const handleUserInput = async (text) => {
+    if (!text.trim()) return;
 
-    try {
-      const [intentData, entities] = await Promise.all([
-        apiService.getIntent(text),
-        apiService.getEntities(text)
-      ]);
+    // 1. Add user's message to the screen instantly
+    const userMsg = { id: Date.now(), text, sender: "user" };
+    setMessages((prev) => [...prev, userMsg]);
+    setInputText("");
+    setIsProcessing(true);
 
-      const textLower = text.toLowerCase();
-      const match = sampleSchemes.find((scheme) => {
-        const hasTagInText = scheme.tags.some((tag) => textLower.includes(tag));
-        const hasTagInEntities = entities && Object.values(entities).some((val) => 
-          typeof val === 'string' && scheme.tags.some(tag => val.toLowerCase().includes(tag))
-        );
-        return hasTagInText || hasTagInEntities;
-      });
-
-      if (match) {
-        setMatchedScheme(match);
-        setSearchStatus("✅ Match found!");
-        
-        try {
-          // Use selectedLang for TTS so it speaks in the correct language
-          const audioBlob = await apiService.textToVoice(
-            `${match.title}. ${match.benefit}`, 
-            selectedLang 
-          );
-          const audioURL = URL.createObjectURL(new Blob([audioBlob], { type: 'audio/wav' }));
-          const audio = new Audio(audioURL);
-          audio.play();
-        } catch (e) { 
-          console.warn("⚠️ TTS Error:", e); 
-        }
-
-      } else {
-        setSearchStatus("❌ No scheme found.");
-      }
-    } catch (error) {
-      console.error("❌ Search Fatal Error:", error);
-      setSearchStatus("Error connecting to server.");
-    } finally {
-      setIsSearching(false);
-    }
+    // 2. PHASE 2 PLACEHOLDER:
+    // This is where we will send the text to Sarvam -> NER -> Intent.
+    // For now, we simulate a smooth bot response delay.
+    setTimeout(() => {
+      const botMsg = {
+        id: Date.now() + 1,
+        text: `I heard you say: "${text}". I am analyzing this to find the best schemes. (Backend intelligence connecting in Phase 2!)`,
+        sender: "bot",
+      };
+      setMessages((prev) => [...prev, botMsg]);
+      setIsProcessing(false);
+    }, 1500);
   };
 
   const handleTextSubmit = (e) => {
     e.preventDefault();
-    processQuery(inputText);
-    setInputText("");
+    handleUserInput(inputText);
   };
 
   return (
-    <div className="scheme-page-container">
-      <header className="scheme-header">
-        <h1>{t.title}</h1>
-        <p>{t.sub}</p>
-      </header>
+    <div className="chat-page-wrapper">
+      {" "}
+      {/* NEW WRAPPER ADDED HERE */}
+      <div className="chat-page-container">
+        <header className="chat-header">
+          <h1>{t.title || "Scheme Assistant"}</h1>
+          <p>{t.sub || "Voice-powered assistance"}</p>
+        </header>
 
-      <div className="voice-section">
-        <VoiceAssistant onVoiceResult={processQuery} />
-      </div>
+        {/* The Scrollable Chat Area */}
+        <div className="chat-window">
+          <div className="chat-messages">
+            {messages.map((msg) => (
+              <motion.div
+                key={msg.id}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className={`chat-bubble-container ${msg.sender}`}
+              >
+                <div className={`chat-bubble ${msg.sender}`}>{msg.text}</div>
+              </motion.div>
+            ))}
 
-      <div className="divider"><span>{t.or}</span></div>
-
-      <form className="text-input-section" onSubmit={handleTextSubmit}>
-        <input 
-          type="text" 
-          placeholder={t.status} 
-          value={inputText}
-          onChange={(e) => setInputText(e.target.value)}
-          disabled={isSearching}
-        />
-        <button type="submit" disabled={!inputText.trim() || isSearching}>
-          {isSearching ? "..." : t.btn}
-        </button>
-      </form>
-
-      <div className="results-section">
-        <p className="status-text">{searchStatus}</p>
-        {isSearching && <div className="loader"></div>}
-        
-        {matchedScheme && (
-          <div className="scheme-card-result animate-in">
-            <div className="scheme-badge">{matchedScheme.category}</div>
-            <h2>{matchedScheme.title}</h2>
-            <p className="scheme-benefit">{matchedScheme.benefit}</p>
-            
-            {/* NEW PROCEED BUTTON */}
-            <button 
-                className="proceed-btn" 
-                onClick={() => navigate("/upload")}
-            >
-                Proceed with this Scheme →
-            </button>
+            {/* Smooth Typing Indicator */}
+            {isProcessing && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="chat-bubble-container bot"
+              >
+                <div className="chat-bubble bot typing-indicator">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </motion.div>
+            )}
+            <div ref={messagesEndRef} />
           </div>
-        )}
+        </div>
+
+        {/* The Input Area fixed at the bottom */}
+        <div className="chat-input-area">
+          <VoiceAssistant
+            onVoiceResult={handleUserInput}
+            placeholder={t.status}
+          />
+
+          <div className="divider">
+            <span>{t.or || "OR"}</span>
+          </div>
+
+          <form className="text-input-form" onSubmit={handleTextSubmit}>
+            <input
+              type="text"
+              placeholder="Type your request here..."
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
+              disabled={isProcessing}
+            />
+            <button
+              type="submit"
+              disabled={!inputText.trim() || isProcessing}
+              className="send-btn"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

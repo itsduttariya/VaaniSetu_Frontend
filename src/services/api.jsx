@@ -39,6 +39,15 @@ voiceToText: async (audioBlob) => {
     return response.data; // Returns the binary audio blob
   },
 
+  processOcrDocuments: async (file) => {
+    const formData = new FormData();
+    formData.append('files', file); 
+    const response = await axios.post(`${API_BASE_URL}/ocr/process-documents`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return response.data;
+  },
+
   // 5. OCR Extraction
   uploadDocument: async (docType, frontFile, backFile) => {
     const formData = new FormData();
