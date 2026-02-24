@@ -154,6 +154,7 @@
   outline: none;
   transition: all 0.3s ease;
   background: #f8fafc;
+  color: #000000;
 }
 
 .text-input-form input:focus {
@@ -220,4 +221,100 @@
   40% {
     transform: scale(1);
   }
+}
+
+/* --- Inline Chat Uploader --- */
+.chat-upload-box {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.inline-upload-btn {
+  background-color: #f1f5f9;
+  color: #1A56DB;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  border: 2px dashed #94a3b8;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-upload-btn:hover {
+  background-color: #e2e8f0;
+  border-color: #1A56DB;
+  transform: translateY(-2px);
+}
+
+.inline-upload-btn:active {
+  transform: translateY(0);
+}
+
+/* --- PHASE 5: Scheme Cards inside Chat --- */
+.schemes-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.scheme-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.scheme-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border-color: #94a3b8;
+}
+
+.scheme-title {
+  color: #1e293b;
+  font-size: 18px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+.scheme-desc {
+  color: #475569;
+  font-size: 14px;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.scheme-benefit {
+  background: #eff6ff;
+  color: #1A56DB;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 15px;
+  border-left: 4px solid #1A56DB;
+}
+
+.apply-btn {
+  width: 100%;
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.apply-btn:hover {
+  background: #15803d;
 }
